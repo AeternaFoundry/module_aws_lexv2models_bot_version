@@ -8,6 +8,9 @@ Optional:
     - bot_version
     - description
     - region
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -18,6 +21,10 @@ EOT
     bot_version = optional(string)
     description = optional(string)
     region      = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
 }
 
